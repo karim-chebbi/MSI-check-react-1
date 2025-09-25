@@ -1,25 +1,46 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react'
+import NavBar from './components/NavBar'
+import { Card } from 'react-bootstrap';
+import Name from './components/Name';
+import Description from './components/Description';
+import Price from './components/Price';
+import Image from './components/Image';
 
-function App() {
+const App = () => {
+  let firstName = "Karim"
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      {/* Navbar */}
+      <NavBar />
+      {/* Card */}
+      <div className="container d-flex justify-content-center my-3">
+        <Card style={{ width: "18rem" }}>
+          <Image />
+          <Card.Body>
+            <Card.Title>
+              <Name />
+            </Card.Title>
+            <Card.Text>
+              <Description />
+            </Card.Text>
+            <Card.Text>
+              <Price />
+            </Card.Text>
+          </Card.Body>
+        </Card>
+      </div>
+      {firstName && (
+        <img
+          style={{width: "100px", border: "5px solid" , borderRadius: "50%", display: "block", margin: "0 auto"}}
+          src="https://static.vecteezy.com/system/resources/thumbnails/005/544/718/small_2x/profile-icon-design-free-vector.jpg"
+          alt="profile-pic"
+        />
+      )}
+      <h5 className="text-center">
+        {firstName ? `Hello ${firstName}` : "Hello There!"}
+      </h5>
+    </>
   );
 }
 
-export default App;
+export default App
